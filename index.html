@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI ohne Angst</title>
+<meta name="description" content="Vier Stunden KI-Einstieg in kleiner Runde, Ostschweiz und Zürich. Auf Ihre Fragen zugeschnitten. CHF 150 pro Person, ab 6 Personen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700;112..125,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE selbstbewusst, cool, ruhig: ein Abend mit jemandem, der es draufhat
+   IDEA das Gespräch mit der KI selbst: die Seite ist ein grosser Chat, in dem Skepsis zur Antwort wird
+   PICTURE übergrosser Chatverlauf: Ihre Frage, die Antwort tippt sich, Werkzeuge als Chips
+   COLOUR fast schwarzer Grund #0e0e10, Koralle #ff5b3a als Akzent, Flieder #b9a8ff als Stütze, warmes Weiss #f5f3ee
+   TYPE Archivo breit 900 für Titel, Inter für Text
+   LAYOUT Laptop: Riesentitel über die Breite, darunter Chat und Eckdaten nebeneinander; Telefon: Titel, Chat, Knopf */
+:root{color-scheme:dark;--bg:#0e0e10;--s1:#18181c;--s2:#222228;--ink:#f5f3ee;--mut:#a5a3ab;--line:#2c2c33;--co:#ff5b3a;--li:#b9a8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-stretch:125%;font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,8.6vw,124px);line-height:.95}
+h2{font-size:clamp(32px,4.6vw,60px)}
+h3{font-size:22px;font-stretch:112%;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.mut{color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:#0e0e10e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:18px;margin-right:auto;white-space:nowrap;text-decoration:none}
+.logo i{font-style:normal;color:var(--co)}
+.links{display:flex;gap:24px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;color:var(--mut);padding:8px 0}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--co);color:#140803;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #ffffff40}
+.btn.ghost:hover{border-color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+:focus-visible{outline:3px solid var(--li);outline-offset:3px}
+.hero{padding-top:clamp(40px,6vw,88px)}
+.hero h1 span{color:var(--co)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(28px,4vw,56px);align-items:stretch}
+.chat{background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:14px;min-height:360px}
+.chat .bar{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:6px}
+.chat .bar b{width:10px;height:10px;border-radius:50%;background:var(--co)}
+.msg{max-width:88%;padding:16px 20px;border-radius:22px;font-size:clamp(16px,1.6vw,19px);line-height:1.5}
+.me{align-self:flex-end;background:var(--ink);color:#141414;border-bottom-right-radius:6px}
+.ai{align-self:flex-start;background:var(--s2);border-bottom-left-radius:6px;min-height:3.2em}
+.ai .cur{display:inline-block;width:.55em;height:1.05em;background:var(--li);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--mut);white-space:nowrap;transition:color .3s,border-color .3s}
+.chip.on{border-color:var(--li);color:var(--li)}
+.side{display:flex;flex-direction:column;gap:24px;justify-content:space-between}
+.side .lead{font-size:clamp(18px,1.7vw,21px);color:#d9d6d0}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 28px}
+.stat{border-top:2px solid var(--co);padding-top:12px}
+.stat strong{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(22px,2.4vw,32px);line-height:1;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mut)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:48px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(22px,3vw,36px);color:#4a4a54;animation:slide 40s linear infinite;padding-left:48px}
+.marq em{font-style:normal;color:var(--ink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.head p{font-size:19px;color:var(--mut)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who article{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.who .n{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:56px;line-height:1;color:var(--li)}
+.who p{color:var(--mut);font-size:16px}
+.who{grid-template-columns:repeat(2,minmax(0,1fr))}
+.q .say{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.15;color:var(--ink);background:var(--s2);border-radius:20px 20px 20px 6px;padding:16px 20px;align-self:flex-start;letter-spacing:-.01em}
+.q.k .say{background:var(--co);color:#140803}
+
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:8.5em minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:28px 0;border-top:1px solid var(--line);align-items:baseline}
+.sched li:last-child{border-bottom:1px solid var(--line)}
+.sched time{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(28px,3.4vw,44px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sched h3{font-size:clamp(22px,2.4vw,30px)}
+.sched p{color:var(--mut);font-size:16px}
+.sched .brk time,.sched .brk h3{color:#62626c}
+.sched .hl time{color:var(--co)}
+.tag{display:inline-block;font:600 13px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px;background:var(--co);color:#140803;margin-top:10px}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.topic{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.topic .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--s2)}
+.topic .ic svg{width:26px;height:26px}
+.topic h3{font-size:clamp(20px,2vw,24px)}
+.topic p{color:var(--mut);font-size:16px}
+.topic .ex{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.topic .ex b{color:var(--co);font-weight:600}
+.topic.hot{background:var(--co);color:#140803;border-color:var(--co)}
+.topic.hot p,.topic.hot .ex{color:#140803;border-color:#14080333}
+.topic.hot .ex b{color:#140803}
+.topic.hot .ic{background:#1408031a}
+.flex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:28px;padding:28px;border:1px dashed #ffffff33;border-radius:24px}
+.fl-n{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--li);white-space:nowrap}
+.flex p{color:var(--mut);font-size:17px}
+.flex strong{color:var(--ink)}
+@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topics{grid-template-columns:minmax(0,1fr)}.flex{grid-template-columns:minmax(0,1fr);gap:10px}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps li{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.steps .sn{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:56px;line-height:1;color:var(--co)}
+.steps p{color:var(--mut);font-size:16px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filt button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mut);font:600 15px/1 Inter,sans-serif;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:#141414;border-color:var(--ink)}
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.exc{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.exc .tl{align-self:flex-start;font:600 13px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--li)}
+.exc .tl.Grok{color:var(--co);border-color:#ff5b3a66}
+.exc .tl.Claude{color:var(--ink)}
+.exc .tl.ChatGPT{color:#7fd8b0;border-color:#7fd8b055}
+.exc h3{font-size:20px}
+.exc p{color:var(--mut);font-size:16px}
+@media(max-width:900px){.exs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exs.short .exc:nth-child(n+7){display:none}
+.cta.mid{margin-top:24px;align-items:center}
+.cta.mid .mut{font-size:15px}
+@media(max-width:600px){.exs{grid-template-columns:minmax(0,1fr)}}
+.calc-d{display:block;font-size:14px;margin-top:4px;opacity:.8}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tc{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.tc .nm{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:clamp(22px,2vw,28px);line-height:1;letter-spacing:-.02em}
+.tc .by{font-size:14px;color:var(--mut);margin-top:-6px}
+.tc dl{margin:0;display:grid;gap:10px}
+.tc dt{font-size:13px;font-weight:600;color:var(--li)}
+.tc dd{margin:0;font-size:15px;color:#d9d6d0}
+.tc .bx{margin-top:auto;background:var(--s2);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px}
+.tc.c1 .nm{color:var(--co)}
+@media(max-width:1100px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr)}}
+.acc{display:grid;gap:12px}
+.acc details{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:0 24px}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(22px,2.4vw,30px);padding:22px 44px 22px 0}
+.acc summary small{font:500 15px/1 Inter,sans-serif;color:var(--mut);margin-left:12px;letter-spacing:0}
+.acc summary::after{top:20px}
+.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:24px}
+.set div{background:var(--bg);border-radius:16px;padding:16px}
+.set b{display:block;color:var(--li);font-size:14px;margin-bottom:6px}
+.set p{margin:0;padding:0;font-size:15px;color:#d9d6d0}
+.snip{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px 32px;align-items:start;background:var(--s1);border:1px dashed #ffffff33;border-radius:20px;padding:24px}
+.snip h3{margin-bottom:6px}
+.snip pre{margin:0;white-space:pre-wrap;font:15px/1.6 Inter,sans-serif;background:var(--s2);border-radius:14px;padding:16px;color:var(--ink)}
+.snip .row{grid-column:2;margin-top:0}
+@media(max-width:1000px){.set{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.set{grid-template-columns:minmax(0,1fr)}.snip{grid-template-columns:minmax(0,1fr)}.snip .row{grid-column:auto}.acc details{padding:0 16px}.acc summary small{display:block;margin:6px 0 0}}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.big{font-size:19px;color:var(--mut);margin-top:18px}
+.qform{background:var(--ink);color:#141414;border-radius:28px;padding:clamp(20px,3vw,32px)}
+.qform h3{font-size:24px}
+.qform .sub{color:#5d5b61;font-size:15px;margin-top:4px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.pick label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #d3d0c9;border-radius:999px;cursor:pointer;font-size:15px;user-select:none}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick label:has(input:checked){background:#141414;color:var(--ink);border-color:#141414}
+.pick label:has(input:focus-visible){outline:3px solid var(--co);outline-offset:2px}
+.qform label.l{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:#141414;background:#fff;border:1.5px solid #d3d0c9;border-radius:16px;padding:14px 16px;min-height:120px;resize:vertical}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.qform .btn{background:#141414;color:var(--ink)}
+.ok{font-weight:600;font-size:15px;color:#b8341a}
+.qform .note{color:#5d5b61}
+.price{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.pbox{background:var(--co);color:#140803;border-radius:28px;padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:18px}
+.amt{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(64px,10vw,140px);line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.amt small{font-size:.28em;letter-spacing:0;vertical-align:.25em;margin-right:.2em}
+.pbox ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:17px}
+.pbox li{padding-left:22px;position:relative}
+.pbox li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:#140803}
+.calc{background:#1408031a;border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.calc label{display:block;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#140803;height:32px}
+.calc strong{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(26px,3vw,36px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bonus{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
+.pc{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(64px,8vw,110px);line-height:.9;color:var(--li)}
+.bonus p{color:var(--mut)}
+.bonus #bon{color:var(--ink);font-weight:600}
+.flyer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.flyer img{width:100%;max-width:420px;height:auto;display:block;margin-inline:auto;border-radius:8px;transform:rotate(-3deg);box-shadow:0 30px 60px -30px #000}
+.flyer .big{margin-bottom:24px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:22px 40px 22px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:28px;color:var(--co);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding-bottom:22px;max-width:40em}
+.end{background:var(--li);color:#120c24}
+.end .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.end h2{font-size:clamp(40px,6.4vw,92px);line-height:.95}
+.end p{font-size:19px;margin-top:20px;max-width:30em}
+.end .btn{margin-top:28px;background:#120c24;color:var(--ink)}
+.legal p{max-width:70ch;color:var(--mut);margin-top:14px}.legal a{color:var(--ink)}
+.cbox{background:#120c24;color:var(--ink);border-radius:24px;padding:28px}
+.cbox dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px}
+.cbox dt{color:var(--mut)}
+.cbox dd{margin:0;border-bottom:1px dashed #ffffff40;min-height:1.4em}
+.cbox dd.f{border:0;font-weight:600}
+.who2{margin:28px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:17px}
+.who2 dt{opacity:.7}
+.who2 dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.cform{display:flex;flex-direction:column;gap:8px}
+.cform h3{margin-bottom:0}
+.cb{color:var(--li);font-weight:600;margin:0 0 6px}
+.cform label{font-size:15px;font-weight:600;color:#d9d6d0;display:block;margin:6px 0 6px}
+.cform .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cform input,.cform select,.cform textarea{width:100%;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:#ffffff0f;border:1.5px solid #ffffff33;border-radius:14px;padding:12px 14px;min-height:48px}
+.cform select option{color:#141414}
+.cform textarea{min-height:110px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--li);outline:none}
+.cform [aria-invalid=true]{border-color:var(--co)}
+.cform .btn{align-self:flex-start;margin-top:8px;background:var(--co);color:#140803}
+.cform .btn.ghost{background:transparent;color:var(--ink)}
+.err{color:#ff8a70;font-size:15px;min-height:0;margin:0}
+.done{margin-top:12px;padding-top:16px;border-top:1px solid #ffffff22}
+.done p{color:#d9d6d0;font-size:16px;margin:0;max-width:none}
+.ok2{font-size:15px;font-weight:600;color:var(--li)}
+@media(max-width:600px){.cform .two{grid-template-columns:minmax(0,1fr)}}
+.ueber{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ava{width:clamp(120px,16vw,200px);aspect-ratio:1;border-radius:50%;background:var(--co);color:#140803;display:grid;place-items:center;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(40px,5vw,64px)}
+.ueber .big{max-width:44em}
+.facts2{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.facts2 li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--ink)}
+.flink{color:var(--ink);font-weight:600;margin-top:4px}
+.bonus .note{margin-top:0}
+.stick{display:none}
+@media(max-width:700px){.ueber{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--co);color:#140803;border-radius:999px;padding:10px 10px 10px 20px;text-decoration:none;font-size:14px;box-shadow:0 10px 30px -10px #000;transition:transform .25s,opacity .25s}.stick b{background:#140803;color:var(--ink);border-radius:999px;padding:10px 16px;font-size:14px;white-space:nowrap}.stick.off{opacity:0;transform:translateY(120%);pointer-events:none}footer{padding-bottom:96px}.hgrid .side{order:-1}}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:700px){.who{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hgrid,.head,.qgrid,.price,.flyer,.faq,.end .grid{grid-template-columns:minmax(0,1fr)}.sched li{grid-template-columns:7em minmax(0,1fr)}.sched li p{grid-column:2}}
+@media(max-width:600px){.links{display:none}body{font-size:16px}.stats{gap:8px 18px}.sched li{grid-template-columns:minmax(0,1fr);gap:6px}.sched li p{grid-column:auto}.calc{grid-template-columns:minmax(0,1fr)}.msg{max-width:94%}.chat{min-height:0}.end .btn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq div,.ai .cur{animation:none}.btn,.chip{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a class="logo" href="#top">KI ohne Angst<i>.</i></a>
+    <span class="links">
+      <a href="#ablauf">Inhalte</a>
+      <a href="#beispiele">Beispiele</a>
+      <a href="#preis">Preis</a>
+      <a href="#ueber">Über mich</a>
+      <a href="#fragen">Fragen</a>
+    </span>
+    <a class="btn" href="#kontakt">Anfragen</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1>KI ohne Angst<span>.</span><br>In vier Stunden.</h1>
+    <div class="hgrid">
+      <div class="chat" aria-label="Beispielgespräch mit einer KI">
+        <div class="bar"><b></b>Beispiel aus dem Schooling</div>
+        <div class="msg me">Ehrlich gesagt traue ich dem Ganzen nicht. Bringt mir KI überhaupt etwas?</div>
+        <div class="msg ai"><span id="type"></span><span class="cur"></span></div>
+        <div class="chips" id="chatchips"></div>
+      </div>
+      <div class="side">
+        <p class="lead">Persönliches KI-Schooling für Einsteiger und KMU-Teams. Ich zeige Ihnen live an echten Beispielen, wie Sie ChatGPT, Claude, Gemini und Co. sinnvoll und sicher nutzen. Bei Ihnen vor Ort, in der Ostschweiz und im Raum Zürich.</p>
+        <div class="stats">
+          <div class="stat"><strong>4 Std.</strong><span>kein Laptop nötig</span></div>
+          <div class="stat"><strong>CHF 150</strong><span>pro Person</span></div>
+          <div class="stat"><strong>ab 6</strong><span>Personen</span></div>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#kontakt">Rückruf anfordern</a>
+          <a class="btn ghost" href="#ablauf">Was Sie lernen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<section class="band" id="fuer-wen">
+  <div class="wrap">
+    <div class="head">
+      <h2>Kommt Ihnen einer dieser Sätze bekannt vor?</h2>
+      <p>Dann sind Sie hier genau richtig. Vorwissen brauchen Sie keines, Skepsis ist ausdrücklich erlaubt.</p>
+    </div>
+    <div class="who">
+      <article class="q"><p class="say">«Ich habe ehrlich gesagt keine Ahnung von KI.»</p><p>Perfekt. Wir fangen bei null an, ohne Fachchinesisch und ohne dumme Fragen. Die gibt es nämlich nicht.</p></article>
+      <article class="q"><p class="say">«Ich trau dem Ganzen nicht.»</p><p>Gesunde Haltung. Sie sehen, was KI wirklich kann, wo sie danebenliegt und welche Daten Sie besser für sich behalten.</p></article>
+      <article class="q"><p class="say">«Alle reden davon, nur ich nicht.»</p><p>Nach vier Stunden reden Sie mit. Und zeigen am nächsten Familienfest vielleicht den anderen, wie es geht.</p></article>
+      <article class="q k"><p class="say">«Wir haben im Betrieb keine Zeit für so etwas.»</p><p>Genau deshalb. Für KMU-Teams: Offerten, Texte und Recherchen in einem Bruchteil der Zeit, ohne gleich ein Grossprojekt aufzugleisen.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ueber" style="background:var(--s1)">
+  <div class="wrap ueber">
+    <!-- FOTO: <img src="raul.jpg" alt="Raul Ancora"> anstelle des Initialen-Kreises einsetzen -->
+    <div class="ava" aria-hidden="true">RA</div>
+    <div>
+      <h2>Wer Ihnen das zeigt</h2>
+      <p class="big">Ich bin Raul Ancora, Ökonom und eidg. dipl. Experte in Rechnungslegung und Controlling. Ich setze KI selbst für echte Aufgaben ein und zeige Ihnen genau das: was funktioniert, was nicht und wo Vorsicht angebracht ist. Ohne Hype und ohne Fachchinesisch.</p>
+      <ul class="facts2">
+        <li>Ökonom</li><li>Eidg. dipl. Experte Rechnungslegung und Controlling</li><li>Ostschweiz und Zürich</li>
+      </ul>
+    </div>
+  </div>
+  <!-- STIMMEN: nach den ersten Kursen echte Rückmeldungen (mit Einverständnis) hier einfügen, z. B.
+  <div class="wrap quotes"><blockquote>«…»<cite>Vorname, Ort</cite></blockquote></div> -->
+</section>
+
+<section class="band" id="ablauf">
+  <div class="wrap">
+    <div class="head">
+      <h2>Was Sie in vier Stunden mitnehmen</h2>
+      <p>Ich zeige alles live auf dem grossen Bildschirm, Sie schauen zu und fragen nach. Kein Laptop, keine Vorkenntnisse nötig.</p>
+    </div>
+    <div class="topics" id="topics"></div>
+  </div>
+</section>
+
+<section class="band" id="beispiele" style="background:var(--s1)">
+  <div class="wrap">
+    <div class="head">
+      <h2>So hilft KI im echten Leben</h2>
+      <p>Solche Dinge zeige ich live. Welche wir anschauen, entscheiden Ihre Fragen.</p>
+    </div>
+    <div class="exs" id="exs"></div>
+    <div class="cta mid"><a class="btn" href="#kontakt">Rückruf anfordern</a><span class="mut">Ihr eigenes Beispiel? Schreiben Sie es mir, wir schauen es im Kurs an.</span></div>
+    <p class="note">Das Aktien-Beispiel zeigt Recherche, keine Anlageberatung.</p>
+  </div>
+</section>
+<section class="band" id="fragebogen">
+  <div class="wrap">
+    <div class="head">
+      <h2>Kein Standard&shy;programm. Ihr Programm.</h2>
+      <p>Nach der Anmeldung erhält jede Person den Fragebogen per E-Mail. Was Sie dort notieren, bestimmt, worüber wir sprechen.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="sn">1</span><h3>Anfragen</h3><p>Sie melden sich mit Ihrer Gruppe über das Formular unten.</p></li>
+      <li><span class="sn">2</span><h3>Fragebogen per E-Mail</h3><p>Alle Teilnehmenden erhalten ihn vorab und notieren ihre Fragen und Wünsche.</p></li>
+      <li><span class="sn">3</span><h3>Ihr Programm</h3><p>Ich stelle die vier Stunden genau auf Ihre Fragen zugeschnitten zusammen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="preis" style="background:var(--s1)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ein Nachmittag, der sich lohnt</h2>
+      <p>Fragebogen und Vorbereitung auf Ihre Gruppe sind inbegriffen. Allfällige Raummiete bei grösseren Gruppen besprechen wir vorab offen.</p>
+    </div>
+    <div class="price">
+      <div class="pbox">
+        <div class="amt"><small>CHF</small>150</div>
+        <ul>
+          <li>pro Person, für 4 Stunden</li>
+          <li>ab 6 Personen, ideal sind 6 bis 12</li>
+          <li>bei Ihnen vor Ort oder in einem gemieteten Raum</li>
+        </ul>
+        <div class="calc">
+          <div><label for="n">Ihre Gruppe: <span id="nv">6 Personen</span></label><input type="range" id="n" min="6" max="12" value="6"><span class="calc-d" id="cd">6 × CHF 150</span></div>
+          <strong id="tot">CHF 900</strong>
+        </div>
+      </div>
+      <div class="bonus">
+        <span class="pc">10%</span>
+        <h3>Vermittlungsbonus</h3>
+        <p>Sie stellen eine Gruppe zusammen oder empfehlen mich weiter? Für jede vermittelte Person erhalten Sie 10%, also CHF 15.</p>
+        <p id="bon">Bei 6 vermittelten Personen sind das CHF 90.</p>
+        <a class="flink" href="flyer.png" target="_blank" rel="noopener">Flyer zum Weitergeben ansehen</a>
+        <p class="note">Format A5.</p>
+      </div>
+    </div>
+    <div class="cta mid"><a class="btn" href="#kontakt">Termin anfragen</a><span class="mut">Unverbindlich, ich rufe Sie zurück.</span></div>
+  </div>
+</section>
+
+<section class="band" id="fragen">
+  <div class="wrap faq">
+    <h2>Häufige Fragen</h2>
+    <div>
+      <details open><summary>Bin ich nicht zu alt dafür?</summary><p>Nein. Wer ein Handy bedienen kann, kann auch KI nutzen. Ich erkläre Schritt für Schritt und in Ihrem Tempo. Fragen sind jederzeit willkommen.</p></details>
+      <details><summary>Ist das nicht viel zu technisch?</summary><p>Nein. Sie brauchen keine Vorkenntnisse und programmieren nichts. Ich zeige, Sie schauen zu und fragen nach. Wenn Sie E-Mails schreiben können, reicht das.</p></details>
+      <details><summary>Brauche ich einen Laptop?</summary><p>Nein. Ich präsentiere alles selbst auf einem grossen Bildschirm. Wer mag, probiert am eigenen Handy nebenher etwas aus.</p></details>
+      <details><summary>Was passiert mit meinen Daten?</summary><p>Das ist ein fester Teil des Programms: welche Daten Sie eingeben dürfen, welche nicht, und wie Sie das Training mit Ihren Chats ausschalten.</p></details>
+      <details><summary>Muss ich etwas kaufen oder abonnieren?</summary><p>Nein. Wir starten mit den Gratisversionen, soweit möglich. Ich zeige Ihnen, wann sich ein Abo lohnen könnte und wann nicht.</p></details>
+      <details><summary>Wir sind weniger als 6 Personen. Geht das trotzdem?</summary><p>Melden Sie sich trotzdem. Dann suchen wir gemeinsam eine Lösung.</p></details>
+      <details><summary>Wo findet das Schooling statt?</summary><p>Bei einer teilnehmenden Person zu Hause oder in Ihrem Betrieb, in der Ostschweiz und im Raum Zürich. Für grössere Gruppen organisiere ich einen Raum.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band end" id="kontakt">
+  <div class="wrap grid">
+    <div>
+      <h2>Bereit für Ihre erste Frage an die KI?</h2>
+      <p>Unverbindlich anfragen: Ich rufe Sie zurück, wir klären Gruppe, Ort und Datum, und Sie erhalten den Fragebogen für alle Teilnehmenden.</p>
+      <dl class="who2">
+        <dt>Kursleitung</dt><dd>Raul Ancora</dd>
+        <dt>E-Mail</dt><dd><a href="mailto:raul.ancora.antonio@gmail.com">raul.ancora.antonio@gmail.com</a></dd>
+        <dt>Region</dt><dd>Ostschweiz und Zürich</dd>
+      </dl>
+    </div>
+    <form class="cbox cform" id="cf" action="https://formspree.io/f/FORMSPREE_ID" method="POST" novalidate>
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <h3>Anfrage senden</h3>
+      <p class="cb">Hinterlassen Sie Ihre Nummer, ich rufe Sie zurück. Telefon oder E-Mail genügt.</p>
+      <div class="two">
+        <div><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="c-tel">Telefon</label><input id="c-tel" name="telefon" type="tel" autocomplete="tel" placeholder="Für den Rückruf"></div>
+      </div>
+      <label for="c-mail">E-Mail</label><input id="c-mail" name="email" type="email" autocomplete="email" required>
+      <div class="two">
+        <div><label for="c-size">Gruppengrösse</label>
+          <select id="c-size" name="gruppengroesse"><option value="">Bitte wählen</option><option>6 bis 8 Personen</option><option>9 bis 12 Personen</option><option>mehr als 12 Personen</option><option>Weiss ich noch nicht</option></select></div>
+        <div><label for="c-ort">Ort (optional)</label><input id="c-ort" name="ort" type="text" placeholder="z. B. Winterthur"></div>
+      </div>
+      <label for="c-msg">Nachricht (optional)</label>
+      <textarea id="c-msg" name="nachricht" placeholder="Wunschdaten, Fragen, wer dabei ist"></textarea>
+      <p class="err" id="c-err" role="alert"></p>
+      <button class="btn" type="submit">Anfrage senden</button>
+      <p class="ok2" id="c-sent" role="status" hidden>Danke. Ihre Anfrage ist angekommen, ich melde mich innert zwei Tagen.</p>
+      <div class="done" id="c-done" hidden>
+        <p><strong>Senden hat nicht geklappt.</strong> Senden Sie die Anfrage bitte mit Ihrem E-Mail-Programm ab oder kopieren Sie den Text an raul.ancora.antonio@gmail.com.</p>
+        <div class="row">
+          <a class="btn" id="c-open" href="#">E-Mail öffnen</a>
+          <button class="btn ghost" type="button" id="c-copy">Text kopieren</button>
+          <span class="ok2" id="c-ok" role="status"></span>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<a class="stick" id="stick" href="#kontakt"><span>CHF 150 pro Person, ab 6</span><b>Rückruf anfordern</b></a>
+
+<section class="band legal" id="impressum" style="background:var(--s1)">
+  <div class="wrap">
+    <h2>Impressum</h2>
+    <p>Raul Ancora<br>STRASSE UND NR. EINSETZEN<br>PLZ ORT EINSETZEN<br>Schweiz</p>
+    <p>E-Mail <a href="mailto:raul.ancora.antonio@gmail.com">raul.ancora.antonio@gmail.com</a></p>
+    <h2 id="datenschutz" style="margin-top:40px">Datenschutz</h2>
+    <p>Diese Seite setzt keine Cookies und kein Tracking ein. Sie wird über GitHub Pages (GitHub Inc., USA) ausgeliefert, dabei verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse. Schriften werden von Google Fonts (Google LLC, USA) geladen, wobei Ihre IP-Adresse an Google übermittelt wird. Anfragen über das Kontaktformular leitet der Dienst Formspree (Formspree Inc., USA) per E-Mail an mich weiter. Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage und gebe sie nicht weiter. Auskunft und Löschung erhalten Sie über die genannte E-Mail-Adresse.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>KI ohne Angst. Einsteiger-Schooling, Ostschweiz und Zürich</span>
+    <span><a href="#impressum" style="color:inherit">Impressum</a> · <a href="#datenschutz" style="color:inherit">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const tools=['ChatGPT','Claude','Gemini','Grok'];
+  const tw=document.getElementById('chatchips');
+  tw.innerHTML=tools.map(t=>`<span class="chip">${t}</span>`).join('');
+  const chipEls=[...tw.children];
+  const answer='Ja, wenn Sie wissen, wie man fragt. Ein Brief, ein Lebenslauf oder die Ferienplanung gehen deutlich schneller, und Sie behalten die Kontrolle über Ihre Daten. Genau das üben wir zusammen.';
+  const el=document.getElementById('type');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){el.textContent=answer;chipEls.forEach(c=>c.classList.add('on'))}
+  else{
+    let i=0;
+    const step=()=>{
+      el.textContent=answer.slice(0,i);
+      const k=Math.floor(i/answer.length*chipEls.length);
+      chipEls.forEach((c,j)=>c.classList.toggle('on',j<k||i>=answer.length));
+      if(i<answer.length){i++;setTimeout(step,26)}
+    };
+    setTimeout(step,700);
+  }
+  const ic={
+    web:'<rect x="3" y="4" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h20" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r="1" fill="currentColor"/>',
+    cv:'<rect x="5" y="2" width="16" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="9" r="3" fill="currentColor"/><path d="M8 16h10M8 20h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    pr:'<path d="M4 6h18v12H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    tl:'<rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="15" y="3" width="8" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="15" width="8" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15" y="15" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>',
+    im:'<rect x="3" y="4" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M3 19l6-5 4 3 4-4 6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    ak:'<path d="M3 21h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 17l6-6 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 6h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    cc:'<rect x="2" y="4" width="22" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 3-3 3M13 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    dp:'<path d="M13 2l9 4v6c0 6-4 10-9 12C8 22 4 18 4 12V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+  };
+  const topicsData=[
+    ['pr','Richtig fragen','Wie Sie mit der KI reden, damit brauchbare Antworten kommen. Ganz ohne Fachbegriffe.','',1],
+    ['cv','Den Alltag erleichtern','Briefe, Lebenslauf, Einladungen, sogar eine eigene Webseite: Sie sehen live, wie das geht.','',1],
+    ['tl','Das richtige Werkzeug','ChatGPT, Claude, Gemini und Grok: was jedes gut kann und welches Sie wann nehmen.','',0],
+    ['dp','Sicher unterwegs','Welche Daten tabu sind, wo KI Fehler macht und welche Einstellungen Sie gleich ändern sollten.','',0]
+  ];
+  document.getElementById('topics').innerHTML=topicsData.map(([k,h,p,,hot])=>`<article class="topic${hot?' hot':''}"><span class="ic"><svg viewBox="0 0 26 26">${ic[k]}</svg></span><h3>${h}</h3><p>${p}</p></article>`).join('');
+  const cf=document.getElementById('cf'),cerr=document.getElementById('c-err'),cdone=document.getElementById('c-done'),copen=document.getElementById('c-open'),ccopy=document.getElementById('c-copy'),cok=document.getElementById('c-ok');
+  const TO='raul.ancora.antonio+Anfragenzuschule@gmail.com';
+  let ctext='';
+  const v=id=>document.getElementById(id).value.trim();
+  cf.addEventListener('submit',e=>{
+    e.preventDefault();
+    const nm=document.getElementById('c-name'),ml=document.getElementById('c-mail');
+    const bad=[];
+    nm.setAttribute('aria-invalid',!v('c-name'));if(!v('c-name'))bad.push('Ihren Namen');
+    const mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('c-mail')),telOk=v('c-tel').replace(/\D/g,'').length>=9;
+    const reach=telOk||mailOk;ml.setAttribute('aria-invalid',!reach&&!!v('c-mail'));document.getElementById('c-tel').setAttribute('aria-invalid',!reach);
+    if(!reach)bad.push('eine Telefonnummer oder E-Mail-Adresse');
+    if(bad.length){cerr.textContent='Bitte geben Sie '+bad.join(' und ')+' an.';cdone.hidden=true;return}
+    cerr.textContent='';
+    ctext='Name: '+v('c-name')+'\nTelefon (bitte zurückrufen): '+(v('c-tel')||'-')+'\nE-Mail: '+v('c-mail')+'\nGruppengrösse: '+(v('c-size')||'-')+'\nOrt: '+(v('c-ort')||'-')+'\n\n'+(v('c-msg')||'');
+    copen.href='mailto:'+TO+'?subject='+encodeURIComponent('Anfrage KI-Schooling: '+v('c-name'))+'&body='+encodeURIComponent(ctext);
+    const b=cf.querySelector('button[type=submit]'),sent=document.getElementById('c-sent');
+    b.disabled=true;b.textContent='Wird gesendet …';cdone.hidden=true;
+    const fd=new FormData(cf);fd.append('_subject','Anfrage KI-Schooling: '+v('c-name'));
+    fetch(cf.action,{method:'POST',body:fd,headers:{Accept:'application/json'}})
+      .then(res=>{if(!res.ok)throw 0;cf.reset();b.textContent='Gesendet';sent.hidden=false})
+      .catch(()=>{b.disabled=false;b.textContent='Anfrage senden';cok.textContent='';cdone.hidden=false});
+  });
+  ccopy.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('An: '+TO+'\n\n'+ctext);cok.textContent='Kopiert.'}
+    catch(err){cok.textContent='Kopieren nicht möglich, bitte Text manuell übernehmen.'}
+  });
+  const exData=[
+    ['Claude','Brief an die Versicherung','Kündigung, Reklamation oder Einsprache: sachlich formuliert, in korrektem Deutsch, in zwei Minuten.'],
+    ['Claude','Vertrag verständlich erklärt','Mietvertrag oder Handyabo hochladen und fragen: Was steht drin, und wo muss ich aufpassen?'],
+    ['Gemini','Ferien planen','Route, Unterkünfte und Budget für eine Woche Tessin, in wenigen Minuten zusammengestellt.'],
+    ['Grok','Günstigsten Preis finden','Die KI schaut jede Woche nach dem besten Angebot für den neuen Fernseher und meldet sich.'],
+    ['ChatGPT','Was ist das für eine Pflanze?','Foto machen und fragen: Pflanze, Pilz oder Warnlampe im Auto, einfach erklärt.'],
+    ['Grok','Was ist mit meiner Aktie los?','Was Medien und Anleger gerade über Nestlé oder UBS sagen, kurz zusammengefasst.']
+  ];
+  document.getElementById('exs').innerHTML=exData.map(([tl,h,p])=>`<article class="exc"><span class="tl ${tl}">${tl}</span><h3>${h}</h3><p>${p}</p></article>`).join('');
+  const stick=document.getElementById('stick'),kz=document.getElementById('kontakt');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>stick.classList.toggle('off',en.isIntersecting))},{threshold:.05});io.observe(kz)}
+  const n=document.getElementById('n'),nv=document.getElementById('nv'),tot=document.getElementById('tot'),bon=document.getElementById('bon');
+  const chf=v=>"CHF "+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,"'");
+  const upd=()=>{const p=+n.value;nv.textContent=p+' Personen';tot.textContent=chf(p*150);document.getElementById('cd').textContent=`${p} × CHF 150`;bon.textContent=`Bei ${p} vermittelten Personen sind das ${chf(p*15)}.`};
+  n.addEventListener('input',upd);upd();
+}
+</script>
+</body>
+</html>
