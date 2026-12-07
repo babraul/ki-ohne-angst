@@ -5,17 +5,15 @@ Kosten: Hosting gratis (GitHub Pages, öffentliches Repo). Bezahlt wird nur die 
 ## 1. Platzhalter ersetzen (vor dem Livegang)
 In `index.html` suchen und ersetzen:
 - E-Mail `raul.ancora.antonio@gmail.com` prüfen (falls falsch: überall ersetzen)
-- `FORMSPREE_ID` → deine Formular-ID (siehe 1a)
+- `WEB3FORMS_KEY` → dein Access Key (siehe 1a)
 - `STRASSE UND NR. EINSETZEN`, `PLZ ORT EINSETZEN` → deine Adresse (Impressum, Pflicht nach Art. 3 Abs. 1 lit. s UWG)
 
-## 1a. Kontaktformular einrichten (einmalig, ca. 5 Min.)
-1. Auf [formspree.io](https://formspree.io) gratis registrieren, mit der E-Mail, auf der du Anfragen erhalten willst. E-Mail bestätigen.
-2. **New Form** → Name z.B. «KI ohne Angst».
-3. Formspree zeigt eine Adresse wie `https://formspree.io/f/abcdwxyz`. Der letzte Teil (`abcdwxyz`) ist die ID.
-4. In `index.html` `FORMSPREE_ID` durch diese ID ersetzen.
-5. Nach dem Livegang einmal selbst eine Testanfrage senden. Die erste Anfrage muss in Formspree eventuell bestätigt werden.
+## 1a. Kontaktformular einrichten (einmalig, 1 Minute, gratis, kein Konto)
+1. Auf [web3forms.com](https://web3forms.com) die Adresse `raul.ancora.antonio+Anfragenzuschule@gmail.com` eingeben und «Create Access Key» klicken.
+2. Der Access Key kommt per Mail (eine lange Zeichenkette). An Claude schicken oder in `index.html` `WEB3FORMS_KEY` damit ersetzen.
+3. Nach dem Livegang eine Testanfrage senden.
 
-Der Gratisplan hat ein Monatslimit an Anfragen. Aktuelle Limits: [Formspree Account Limits](https://help.formspree.io/articles/account-management/account-limits). Für dein Volumen reicht das.
+Der Key ist öffentlich im Seitencode sichtbar, das ist bei Web3Forms so vorgesehen: Anfragen gehen trotzdem nur an deine Adresse. Gratisplan laut Web3Forms: 250 Anfragen ([Vergleich](https://web3forms.com/alternatives/formspree-alternative)). API: [docs.web3forms.com](https://docs.web3forms.com/getting-started/api-reference)
 
 ## 2. GitHub Pages einschalten
 1. Repo → **Settings → Pages**

@@ -413,8 +413,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <dt>Region</dt><dd>Ostschweiz und Zürich</dd>
       </dl>
     </div>
-    <form class="cbox cform" id="cf" action="https://formspree.io/f/FORMSPREE_ID" method="POST" novalidate>
-      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+    <form class="cbox cform" id="cf" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <h3>Anfrage senden</h3>
       <p class="cb">Hinterlassen Sie Ihre Nummer, ich rufe Sie zurück. Telefon oder E-Mail genügt.</p>
       <div class="two">
@@ -452,7 +453,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <p>Raul Ancora<br>STRASSE UND NR. EINSETZEN<br>PLZ ORT EINSETZEN<br>Schweiz</p>
     <p>E-Mail <a href="mailto:raul.ancora.antonio@gmail.com">raul.ancora.antonio@gmail.com</a></p>
     <h2 id="datenschutz" style="margin-top:40px">Datenschutz</h2>
-    <p>Diese Seite setzt keine Cookies und kein Tracking ein. Sie wird über GitHub Pages (GitHub Inc., USA) ausgeliefert, dabei verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse. Schriften werden von Google Fonts (Google LLC, USA) geladen, wobei Ihre IP-Adresse an Google übermittelt wird. Anfragen über das Kontaktformular leitet der Dienst Formspree (Formspree Inc., USA) per E-Mail an mich weiter. Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage und gebe sie nicht weiter. Auskunft und Löschung erhalten Sie über die genannte E-Mail-Adresse.</p>
+    <p>Diese Seite setzt keine Cookies und kein Tracking ein. Sie wird über GitHub Pages (GitHub Inc., USA) ausgeliefert, dabei verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse. Schriften werden von Google Fonts (Google LLC, USA) geladen, wobei Ihre IP-Adresse an Google übermittelt wird. Anfragen über das Kontaktformular leitet der Dienst Web3Forms (web3forms.com) per E-Mail an mich weiter. Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage und gebe sie nicht weiter. Auskunft und Löschung erhalten Sie über die genannte E-Mail-Adresse.</p>
   </div>
 </section>
 
@@ -518,9 +519,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     copen.href='mailto:'+TO+'?subject='+encodeURIComponent('Anfrage KI-Schooling: '+v('c-name'))+'&body='+encodeURIComponent(ctext);
     const b=cf.querySelector('button[type=submit]'),sent=document.getElementById('c-sent');
     b.disabled=true;b.textContent='Wird gesendet …';cdone.hidden=true;
-    const fd=new FormData(cf);fd.append('_subject','Anfrage KI-Schooling: '+v('c-name'));
-    fetch(cf.action,{method:'POST',body:fd,headers:{Accept:'application/json'}})
-      .then(res=>{if(!res.ok)throw 0;cf.reset();b.textContent='Gesendet';sent.hidden=false})
+    const data=Object.fromEntries(new FormData(cf));data.subject='Anfrage KI-Schooling: '+v('c-name');data.from_name='ki-tg.ch';
+    fetch(cf.action,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json',Accept:'application/json'}})
+      .then(res=>res.json()).then(d=>{if(d.success!==true)throw 0;cf.reset();b.textContent='Gesendet';sent.hidden=false})
       .catch(()=>{b.disabled=false;b.textContent='Anfrage senden';cok.textContent='';cdone.hidden=false});
   });
   ccopy.addEventListener('click',async()=>{
