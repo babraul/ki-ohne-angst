@@ -1,4 +1,4 @@
-# Webseite online stellen: GitHub Pages + eigene .ch-Domain
+# ki-tg.ch online stellen: GitHub Pages + Hostpoint
 
 Kosten: Hosting gratis (GitHub Pages, öffentliches Repo). Bezahlt wird nur die Domain, pro Jahr. Aktuellen Preis beim Anbieter prüfen, z.B. [Infomaniak .ch-Preise](https://www.infomaniak.com/de/domains/preise/ch).
 
@@ -22,32 +22,34 @@ Der Gratisplan hat ein Monatslimit an Anfragen. Aktuelle Limits: [Formspree Acco
 2. *Source*: **Deploy from a branch**, Branch **main**, Ordner **/ (root)** → Save
 3. Nach 1–2 Minuten läuft die Seite unter `https://babraul.github.io/ki-ohne-angst/`
 
-## 3. Domain kaufen
-1. Bei einem Schweizer Registrar (z.B. Infomaniak, Hostpoint) die Wunschdomain suchen, z.B. `ki-ohne-angst.ch`
-2. Nur die **Domain** kaufen. Kein Hosting, kein Webseiten-Baukasten dazu buchen.
-3. Automatische Verlängerung prüfen (sonst ist die Domain nach einem Jahr weg).
+## 3. Domain: ki-tg.ch bei Hostpoint (gekauft)
+Die Datei `CNAME` mit `ki-tg.ch` liegt schon im Repo.
 
-## 4. DNS beim Registrar eintragen
-Im DNS-Bereich der Domain (bei Infomaniak: *Domain → DNS-Zone*). Bestehende A-/AAAA-Einträge für `@` vorher löschen.
+## 4. DNS bei Hostpoint eintragen
+1. Im [Hostpoint Control Panel](https://admin.hostpoint.ch) einloggen → Domains → **ki-tg.ch** → DNS-Einstellungen (Zonen-Editor). Die genauen Menünamen können abweichen.
+2. Bestehende A- und AAAA-Einträge für die Domain selbst (`@` oder leer) und für `www` löschen. Hostpoint setzt dort oft eine Parkseite.
+3. Neu eintragen:
 
 | Typ | Name | Wert |
 |---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| AAAA | @ | 2606:50c0:8000::153 |
-| AAAA | @ | 2606:50c0:8001::153 |
-| AAAA | @ | 2606:50c0:8002::153 |
-| AAAA | @ | 2606:50c0:8003::153 |
-| CNAME | www | babraul.github.io |
+| A | @ (leer) | 185.199.108.153 |
+| A | @ (leer) | 185.199.109.153 |
+| A | @ (leer) | 185.199.110.153 |
+| A | @ (leer) | 185.199.111.153 |
+| AAAA | @ (leer) | 2606:50c0:8000::153 |
+| AAAA | @ (leer) | 2606:50c0:8001::153 |
+| AAAA | @ (leer) | 2606:50c0:8002::153 |
+| AAAA | @ (leer) | 2606:50c0:8003::153 |
+| CNAME | www | babraul.github.io. |
 
 Quelle: [GitHub Docs, Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
+Falls Hostpoint beim Speichern meckert, dass die Domain eine Weiterleitung oder ein Hosting-Paket hat: dieses zuerst in den Domain-Einstellungen entfernen.
+
 ## 5. Domain in GitHub verbinden
-1. Repo → **Settings → Pages → Custom domain**: `ki-ohne-angst.ch` eintragen → Save. GitHub legt dabei die Datei `CNAME` im Repo an.
+1. Repo → **Settings → Pages → Custom domain**: prüfen, dass `ki-tg.ch` drinsteht (kommt aus der CNAME-Datei), sonst eintragen → Save.
 2. Warten, bis der DNS-Check grün ist (Minuten bis 24 Std.).
-3. **Enforce HTTPS** anhaken (wird erst anklickbar, wenn das Zertifikat bereit ist, kann bis 24 Std. dauern).
+3. **Enforce HTTPS** anhaken (erst anklickbar, wenn das Zertifikat bereit ist, bis 24 Std.).
 
 ## 6. Domain absichern (empfohlen)
 GitHub-Profil → **Settings → Pages → Add a verified domain**. GitHub zeigt einen TXT-Eintrag, den du beim Registrar ergänzt. Verhindert, dass jemand anderes deine Domain mit seinem Repo verknüpft.
