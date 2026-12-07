@@ -203,6 +203,7 @@ details p{color:var(--mut);padding-bottom:22px;max-width:40em}
 .end h2{font-size:clamp(40px,6.4vw,92px);line-height:.95}
 .end p{font-size:19px;margin-top:20px;max-width:30em}
 .end .btn{margin-top:28px;background:#120c24;color:var(--ink)}
+.fly2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}.fly2 img{width:100%;max-width:380px;height:auto;display:block;margin-inline:auto;border-radius:8px;transform:rotate(-3deg);box-shadow:0 30px 60px -30px #000}.fly2 .big{margin:16px 0 24px}.fbtns{display:flex;gap:12px;flex-wrap:wrap}#fshare{background:transparent;color:var(--ink);border:2px solid var(--ink)}@media(max-width:900px){.fly2{grid-template-columns:minmax(0,1fr)}}
 .legal p{max-width:70ch;color:var(--mut);margin-top:14px}.legal a{color:var(--ink)}
 .cbox{background:#120c24;color:var(--ink);border-radius:24px;padding:28px}
 .cbox dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px}
@@ -380,7 +381,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <p>Sie stellen eine Gruppe zusammen oder empfehlen mich weiter? Für jede vermittelte Person erhalten Sie 10%, also CHF 15.</p>
         <p id="bon">Bei 6 vermittelten Personen sind das CHF 90.</p>
         <a class="flink" href="flyer.png" target="_blank" rel="noopener">Flyer zum Weitergeben ansehen</a>
-        <p class="note">Format A5.</p>
+        <a class="btn" href="flyer.pdf" download="KI-ohne-Angst-Flyer.pdf" style="margin-top:12px">Flyer herunterladen (PDF)</a>
       </div>
     </div>
     <div class="cta mid"><a class="btn" href="#kontakt">Termin anfragen</a><span class="mut">Unverbindlich, ich rufe Sie zurück.</span></div>
@@ -398,6 +399,21 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <details><summary>Muss ich etwas kaufen oder abonnieren?</summary><p>Nein. Wir starten mit den Gratisversionen, soweit möglich. Ich zeige Ihnen, wann sich ein Abo lohnen könnte und wann nicht.</p></details>
       <details><summary>Wir sind weniger als 6 Personen. Geht das trotzdem?</summary><p>Melden Sie sich trotzdem. Dann suchen wir gemeinsam eine Lösung.</p></details>
       <details><summary>Wo findet das Schooling statt?</summary><p>Bei einer teilnehmenden Person zu Hause oder in Ihrem Betrieb, in der Ostschweiz und im Raum Zürich. Für grössere Gruppen organisiere ich einen Raum.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="flyer" style="background:var(--s1)">
+  <div class="wrap fly2">
+    <a href="flyer.png" target="_blank" rel="noopener"><img src="flyer.png" alt="Flyer KI ohne Angst, A5, mit QR-Code zu ki-tg.ch" loading="lazy" width="875" height="1240"></a>
+    <div>
+      <h2>Flyer zum Weitergeben</h2>
+      <p class="big">Drucken, aufhängen oder per WhatsApp und E-Mail verschicken. Der QR-Code führt direkt hierher.</p>
+      <div class="fbtns">
+        <a class="btn" href="flyer.pdf" download="KI-ohne-Angst-Flyer.pdf">Flyer herunterladen (PDF)</a>
+        <button class="btn" type="button" id="fshare" hidden>Teilen</button>
+      </div>
+      <p class="note">A5, druckfertig.</p>
     </div>
   </div>
 </section>
@@ -542,6 +558,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   const n=document.getElementById('n'),nv=document.getElementById('nv'),tot=document.getElementById('tot'),bon=document.getElementById('bon');
   const chf=v=>"CHF "+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,"'");
   const upd=()=>{const p=+n.value;nv.textContent=p+' Personen';tot.textContent=chf(p*150);document.getElementById('cd').textContent=`${p} × CHF 150`;bon.textContent=`Bei ${p} vermittelten Personen sind das ${chf(p*15)}.`};
+  const fs=document.getElementById('fshare');
+  if(navigator.share){fs.hidden=false;fs.addEventListener('click',async()=>{try{const f=new File([await (await fetch('flyer.pdf')).blob()],'KI-ohne-Angst-Flyer.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'KI ohne Angst',text:'KI-Einstieg in vier Stunden: https://ki-tg.ch'});else await navigator.share({title:'KI ohne Angst',url:'https://ki-tg.ch'})}catch(e){}})}
   n.addEventListener('input',upd);upd();
 }
 </script>
