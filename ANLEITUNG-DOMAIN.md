@@ -6,7 +6,6 @@ Kosten: Hosting gratis (GitHub Pages, öffentliches Repo). Bezahlt wird nur die 
 In `index.html` suchen und ersetzen:
 - E-Mail `raul.ancora.antonio@gmail.com` prüfen (falls falsch: überall ersetzen)
 - Web3Forms-Key ist eingesetzt (siehe 1a)
-- `STRASSE UND NR. EINSETZEN`, `PLZ ORT EINSETZEN` → deine Adresse (Impressum, Pflicht nach Art. 3 Abs. 1 lit. s UWG)
 
 ## 1a. Kontaktformular einrichten (einmalig, 1 Minute, gratis, kein Konto)
 1. Auf [web3forms.com](https://web3forms.com) die Adresse `raul.ancora.antonio+Anfragenzuschule@gmail.com` eingeben und «Create Access Key» klicken.
