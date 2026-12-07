@@ -5,7 +5,7 @@ Kosten: Hosting gratis (GitHub Pages, öffentliches Repo). Bezahlt wird nur die 
 ## 1. Platzhalter ersetzen (vor dem Livegang)
 In `index.html` suchen und ersetzen:
 - E-Mail `raul.ancora.antonio@gmail.com` prüfen (falls falsch: überall ersetzen)
-- `WEB3FORMS_KEY` → dein Access Key (siehe 1a)
+- Web3Forms-Key ist eingesetzt (siehe 1a)
 - `STRASSE UND NR. EINSETZEN`, `PLZ ORT EINSETZEN` → deine Adresse (Impressum, Pflicht nach Art. 3 Abs. 1 lit. s UWG)
 
 ## 1a. Kontaktformular einrichten (einmalig, 1 Minute, gratis, kein Konto)
