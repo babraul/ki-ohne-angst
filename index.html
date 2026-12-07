@@ -205,6 +205,7 @@ details p{color:var(--mut);padding-bottom:22px;max-width:40em}
 .end .btn{margin-top:28px;background:#120c24;color:var(--ink)}
 .fly2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}.fly2 img{width:100%;max-width:380px;height:auto;display:block;margin-inline:auto;border-radius:8px;transform:rotate(-3deg);box-shadow:0 30px 60px -30px #000}.fly2 .big{margin:16px 0 24px}.fbtns{display:flex;gap:12px;flex-wrap:wrap}#fshare{background:transparent;color:var(--ink);border:2px solid var(--ink)}@media(max-width:900px){.fly2{grid-template-columns:minmax(0,1fr)}}
 .legal p{max-width:70ch;color:var(--mut);margin-top:14px}.legal a{color:var(--ink)}
+.wafab{position:fixed;right:20px;bottom:20px;z-index:10;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px #000;transition:transform .15s}.wafab:hover{transform:scale(1.07)}@media(max-width:600px){.wafab{bottom:84px;right:14px;width:52px;height:52px}}.soc{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none}.soc .wa{background:#25d366;color:#08240f}.soc .li{background:#0a66c2;color:#fff}.soc svg{width:20px;height:20px}.fsoc a{color:inherit;margin-left:10px}
 .cbox{background:#120c24;color:var(--ink);border-radius:24px;padding:28px}
 .cbox dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px}
 .cbox dt{color:var(--mut)}
@@ -428,6 +429,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <dt>E-Mail</dt><dd><a href="mailto:raul.ancora.antonio@gmail.com">raul.ancora.antonio@gmail.com</a></dd>
         <dt>Region</dt><dd>Ostschweiz und Zürich</dd>
       </dl>
+      <div class="soc"><a class="wa" href="https://wa.me/41783125999?text=Hallo%20Raul%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20KI-Kurs." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.2 16 26.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>Per WhatsApp schreiben</a></div>
     </div>
     <form class="cbox cform" id="cf" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="0476ef2f-cde3-4147-80ea-ba82ccc96c3b">
@@ -469,14 +471,16 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <p>Raul Ancora<br>Schweiz</p>
     <p>E-Mail <a href="mailto:raul.ancora.antonio@gmail.com">raul.ancora.antonio@gmail.com</a></p>
     <h2 id="datenschutz" style="margin-top:40px">Datenschutz</h2>
-    <p>Diese Seite setzt keine Cookies und kein Tracking ein. Sie wird über GitHub Pages (GitHub Inc., USA) ausgeliefert, dabei verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse. Schriften werden von Google Fonts (Google LLC, USA) geladen, wobei Ihre IP-Adresse an Google übermittelt wird. Anfragen über das Kontaktformular leitet der Dienst Web3Forms (web3forms.com) per E-Mail an mich weiter. Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage und gebe sie nicht weiter. Auskunft und Löschung erhalten Sie über die genannte E-Mail-Adresse.</p>
+    <p>Diese Seite setzt keine Cookies und kein Tracking ein. Sie wird über GitHub Pages (GitHub Inc., USA) ausgeliefert, dabei verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse. Schriften werden von Google Fonts (Google LLC, USA) geladen, wobei Ihre IP-Adresse an Google übermittelt wird. Anfragen über das Kontaktformular leitet der Dienst Web3Forms (web3forms.com) per E-Mail an mich weiter. Der WhatsApp-Knopf öffnet WhatsApp (Meta Platforms); erst wenn Sie dort schreiben, gelten deren Datenschutzbestimmungen. Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage und gebe sie nicht weiter. Auskunft und Löschung erhalten Sie über die genannte E-Mail-Adresse.</p>
   </div>
 </section>
+
+<a class="wafab" href="https://wa.me/41783125999?text=Hallo%20Raul%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20KI-Kurs." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.2 16 26.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
 <footer>
   <div class="wrap">
     <span>KI ohne Angst · ki-tg.ch · Einsteiger-Schooling, Ostschweiz und Zürich</span>
-    <span><a href="#impressum" style="color:inherit">Impressum</a> · <a href="#datenschutz" style="color:inherit">Datenschutz</a></span>
+    <span><a href="#impressum" style="color:inherit">Impressum</a> · <a href="#datenschutz" style="color:inherit">Datenschutz</a><span class="fsoc"><a href="https://wa.me/41783125999?text=Hallo%20Raul%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20KI-Kurs." target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a></span></span>
   </div>
 </footer>
 
